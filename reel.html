@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parth Chandel — Showreel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; color: #fff; }
+  a { text-decoration: none; color: inherit; }
+
+  nav { position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(24px); z-index: 100; padding: 0 max(28px, calc(50% - 600px)); display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  nav .logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  nav .logo a { color: #fff; }
+  nav .back { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 8px 24px; transition: all .3s; }
+  nav .back:hover { background: #fff; color: #000; }
+
+  .page { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+
+  .bg-grain { position: absolute; inset: 0; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); pointer-events: none; }
+  .line { position: absolute; height: 1px; background: rgba(255,255,255,0.04); width: 100%; pointer-events: none; }
+  .line-1 { top: 25%; }
+  .line-2 { top: 75%; }
+  .vline { position: absolute; width: 1px; background: rgba(255,255,255,0.04); height: 100%; pointer-events: none; }
+  .vline-1 { left: 20%; }
+  .vline-2 { right: 20%; }
+  .corner { position: absolute; width: 20px; height: 20px; pointer-events: none; z-index: 2; }
+  .corner::before, .corner::after { content: ''; position: absolute; background: rgba(255,255,255,0.08); }
+  .corner-tl { top: 60px; left: max(28px, calc(50% - 600px)); }
+  .corner-tl::before { top: 0; left: 0; width: 20px; height: 1px; }
+  .corner-tl::after { top: 0; left: 0; width: 1px; height: 20px; }
+  .corner-br { bottom: 50px; right: max(28px, calc(50% - 600px)); }
+  .corner-br::before { bottom: 0; right: 0; width: 20px; height: 1px; }
+  .corner-br::after { bottom: 0; right: 0; width: 1px; height: 20px; }
+
+  .video-wrap { position: relative; z-index: 2; width: min(90vw, 960px); }
+  .video-label { font-size: 11px; text-transform: uppercase; letter-spacing: 5px; color: rgba(255,255,255,0.35); margin-bottom: 20px; font-weight: 500; }
+  .video-title { font-family: 'Playfair Display', serif; font-size: clamp(24px, 4vw, 40px); font-weight: 700; margin-bottom: 28px; }
+  .video-container { position: relative; width: 100%; padding-bottom: 56.25%; border: 1px solid rgba(255,255,255,0.08); }
+  .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+  .bottom { position: fixed; bottom: 0; width: 100%; padding: 18px max(28px, calc(50% - 600px)); display: flex; justify-content: space-between; align-items: center; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.2); }
+  .bottom a { color: rgba(255,255,255,0.2); transition: color .3s; }
+  .bottom a:hover { color: rgba(255,255,255,0.6); }
+  .socials { display: flex; gap: 24px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><a href="index.html">Parth Chandel</a></div>
+  <a href="index.html" class="back">&larr; Back</a>
+</nav>
+
+<section class="page">
+  <div class="bg-grain"></div>
+  <div class="line line-1"></div>
+  <div class="line line-2"></div>
+  <div class="vline vline-1"></div>
+  <div class="vline vline-2"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="video-wrap">
+    <p class="video-label">Showreel 2026</p>
+    <h1 class="video-title">The Director's Reel</h1>
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/RIDobUfI3Jg?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="bottom">
+  <span>&copy; 2026 Parth Chandel Films</span>
+  <div class="socials">
+    <a href="#">IMDb</a>
+    <a href="#">Vimeo</a>
+    <a href="#">Instagram</a>
+    <a href="#">Letterboxd</a>
+  </div>
+</div>
+
+</body>
+</html>

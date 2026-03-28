@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parth Chandel — Filmmaker</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; color: #fff; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(24px); z-index: 100; padding: 0 max(28px, calc(50% - 600px)); display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  nav .logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  nav ul { display: flex; list-style: none; gap: 32px; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; }
+  nav ul li a { color: rgba(255,255,255,0.5); transition: color .3s; }
+  nav ul li a:hover { color: #fff; }
+  nav .reel-btn { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 8px 24px; transition: all .3s; }
+  nav .reel-btn:hover { background: #fff; color: #000; }
+
+  /* PAGE */
+  .page { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+
+  /* CINEMATIC BG */
+  .bg-grain { position: absolute; inset: 0; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); pointer-events: none; }
+  .bg-gradient { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 45%, rgba(180,140,80,0.08) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 30% 60%, rgba(120,80,40,0.06) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 70% 40%, rgba(60,40,80,0.05) 0%, transparent 60%); pointer-events: none; }
+
+  /* HORIZONTAL LINES */
+  .line { position: absolute; height: 1px; background: rgba(255,255,255,0.04); width: 100%; pointer-events: none; }
+  .line-1 { top: 25%; }
+  .line-2 { top: 75%; }
+  .vline { position: absolute; width: 1px; background: rgba(255,255,255,0.04); height: 100%; pointer-events: none; }
+  .vline-1 { left: 20%; }
+  .vline-2 { right: 20%; }
+
+  /* CONTENT */
+  .content { position: relative; z-index: 2; }
+
+  .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 5px; color: rgba(255,255,255,0.35); margin-bottom: 24px; font-weight: 500; }
+
+  .name { font-family: 'Playfair Display', serif; font-size: clamp(52px, 10vw, 96px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 8px; }
+
+  .title { font-family: 'Playfair Display', serif; font-size: clamp(20px, 3.5vw, 36px); font-weight: 400; font-style: italic; color: rgba(255,255,255,0.4); margin-bottom: 36px; }
+
+  /* LAURELS / ACCOLADES */
+  .laurels { display: flex; gap: 40px; justify-content: center; align-items: center; margin-bottom: 40px; flex-wrap: wrap; }
+  .laurel { text-align: center; position: relative; padding: 0 20px; }
+  .laurel::after { content: ''; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); height: 30px; width: 1px; background: rgba(255,255,255,0.12); }
+  .laurel:last-child::after { display: none; }
+  .laurel .num { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: #c9a84c; line-height: 1; }
+  .laurel .label { font-size: 9px; text-transform: uppercase; letter-spacing: 3px; color: rgba(255,255,255,0.35); margin-top: 6px; font-weight: 500; }
+
+  /* SELECTED WORKS */
+  .works { display: flex; gap: 2px; justify-content: center; margin-bottom: 40px; }
+  .work { width: clamp(80px, 12vw, 140px); height: clamp(48px, 7vw, 80px); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); position: relative; overflow: hidden; cursor: pointer; transition: all .4s; display: flex; align-items: center; justify-content: center; }
+  .work:hover { background: rgba(255,255,255,0.08); border-color: rgba(201,168,76,0.3); transform: scale(1.05); z-index: 2; }
+  .work span { font-size: 8px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.25); font-weight: 500; transition: color .3s; }
+  .work:hover span { color: rgba(255,255,255,0.7); }
+
+  /* CTA */
+  .cta-row { display: flex; gap: 24px; align-items: center; }
+  .cta-primary { font-size: 11px; text-transform: uppercase; letter-spacing: 3px; font-weight: 500; color: #000; background: #c9a84c; padding: 14px 40px; transition: all .3s; }
+  .cta-primary:hover { background: #dabb5e; }
+  .cta-secondary { font-size: 11px; text-transform: uppercase; letter-spacing: 3px; font-weight: 500; color: rgba(255,255,255,0.5); border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 2px; transition: all .3s; }
+  .cta-secondary:hover { color: #fff; border-color: #fff; }
+
+  /* BOTTOM */
+  .bottom { position: fixed; bottom: 0; width: 100%; padding: 18px max(28px, calc(50% - 600px)); display: flex; justify-content: space-between; align-items: center; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.2); }
+  .bottom a { color: rgba(255,255,255,0.2); transition: color .3s; }
+  .bottom a:hover { color: rgba(255,255,255,0.6); }
+  .socials { display: flex; gap: 24px; }
+
+  /* CORNER MARKS */
+  .corner { position: absolute; width: 20px; height: 20px; pointer-events: none; z-index: 2; }
+  .corner::before, .corner::after { content: ''; position: absolute; background: rgba(255,255,255,0.08); }
+  .corner-tl { top: 60px; left: max(28px, calc(50% - 600px)); }
+  .corner-tl::before { top: 0; left: 0; width: 20px; height: 1px; }
+  .corner-tl::after { top: 0; left: 0; width: 1px; height: 20px; }
+  .corner-br { bottom: 50px; right: max(28px, calc(50% - 600px)); }
+  .corner-br::before { bottom: 0; right: 0; width: 20px; height: 1px; }
+  .corner-br::after { bottom: 0; right: 0; width: 1px; height: 20px; }
+
+  @media (max-width: 734px) {
+    nav ul { display: none; }
+    .laurels { gap: 24px; }
+    .laurel { padding: 0 12px; }
+    .laurel::after { right: -12px; }
+    .works .work:nth-child(5) { display: none; }
+    .cta-row { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Parth Chandel</div>
+  <ul>
+    <li><a href="#">Films</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Awards</a></li>
+    <li><a href="#">Press</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <a href="reel.html" class="reel-btn">Watch Reel</a>
+</nav>
+
+<section class="page">
+  <div class="bg-grain"></div>
+  <div class="bg-gradient"></div>
+  <div class="line line-1"></div>
+  <div class="line line-2"></div>
+  <div class="vline vline-1"></div>
+  <div class="vline vline-2"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="content">
+    <p class="eyebrow">Award-Winning Filmmaker</p>
+    <h1 class="name">Parth Chandel</h1>
+    <p class="title">Director &middot; Cinematographer &middot; Storyteller</p>
+
+    <div class="laurels">
+      <div class="laurel">
+        <div class="num">3&times;</div>
+        <div class="label">Cannes Selection</div>
+      </div>
+      <div class="laurel">
+        <div class="num">47</div>
+        <div class="label">Festival Awards</div>
+      </div>
+      <div class="laurel">
+        <div class="num">12</div>
+        <div class="label">Feature Films</div>
+      </div>
+      <div class="laurel">
+        <div class="num">1</div>
+        <div class="label">Academy Award</div>
+      </div>
+    </div>
+
+    <div class="works">
+      <div class="work"><span>Ashes of Light</span></div>
+      <div class="work"><span>The Divide</span></div>
+      <div class="work"><span>Monsoon</span></div>
+      <div class="work"><span>Hollow Earth</span></div>
+      <div class="work"><span>Unwritten</span></div>
+    </div>
+
+    <div class="cta-row">
+      <a href="#" class="cta-primary">View Filmography</a>
+      <a href="#" class="cta-secondary">Read Biography</a>
+    </div>
+  </div>
+</section>
+
+<div class="bottom">
+  <span>&copy; 2026 Parth Chandel Films</span>
+  <div class="socials">
+    <a href="#">IMDb</a>
+    <a href="#">Vimeo</a>
+    <a href="#">Instagram</a>
+    <a href="#">Letterboxd</a>
+  </div>
+</div>
+
+</body>
+</html>
